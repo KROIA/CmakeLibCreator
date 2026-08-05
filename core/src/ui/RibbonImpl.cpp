@@ -33,6 +33,7 @@ namespace CLC {
 		m_repositoryButtons.openFolders     = new RibbonWidget::InformativeToolButton("Open folders", "Opens the project folder of each selected repository in a new Explorer window", ":/icons/folder-open.png", true, m_repoGeneralGroup);
 		m_repositoryButtons.updateTemplates = new RibbonWidget::InformativeToolButton("Update templates", "Updates the library template of all selected repositories", ":/icons/update.png", true, m_repoGeneralGroup);
 		m_repositoryButtons.refreshStatus   = new RibbonWidget::InformativeToolButton("Refresh status", "Re-reads git status, commit message, library and template version of all repositories", ":/icons/search.png", true, m_repoGeneralGroup);
+		m_repositoryButtons.checkDependencyCmakes = new RibbonWidget::InformativeToolButton("Check dependency cmakes", "Compare each repository's root <LibName>.cmake against the fetched template dependency branch and flag differences.", ":/icons/compare.png", true, m_repoGeneralGroup);
 
 		m_repositoryButtons.pull    = new RibbonWidget::InformativeToolButton("Pull", "git pull on all selected repositories", ":/icons/download.png", true, m_repoGitGroup);
 		m_repositoryButtons.push    = new RibbonWidget::InformativeToolButton("Push", "git push on all selected repositories", ":/icons/upload.png", true, m_repoGitGroup);
@@ -59,6 +60,7 @@ namespace CLC {
 		delete m_repositoryButtons.openFolders;
 		delete m_repositoryButtons.updateTemplates;
 		delete m_repositoryButtons.refreshStatus;
+		delete m_repositoryButtons.checkDependencyCmakes;
 		delete m_repositoryButtons.pull;
 		delete m_repositoryButtons.push;
 		delete m_repositoryButtons.commit;

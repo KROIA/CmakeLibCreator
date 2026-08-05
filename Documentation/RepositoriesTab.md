@@ -24,8 +24,17 @@ A repository whose folder is missing shows **(not found)** and its action button
 
 Group buttons act on all checked, existing repositories, one after another:
 
-- **Open folders**, **Update templates**, **Refresh status**, **Pull**, **Push**, **Commit**, **Discard**, **Build**, **Clean**, **Unittest**.
+- **Open folders**, **Update templates**, **Refresh status**, **Check dependency cmakes**, **Pull**, **Push**, **Commit**, **Discard**, **Build**, **Clean**, **Unittest**.
 - **Refresh status** re-reads git status, HEAD subject, library and template version of **all** repositories.
+
+### Check dependency cmakes
+
+Opens a dedicated window that compares each repository's root `<LibraryName>.cmake` against the copy fetched from the template's dependency branch (`Resources::getDependenciesAbsSourcePath()`).
+
+- Results are grouped by status: **Different**, **Missing in repo**, **Missing in template branch**, **LIBRARY_NAME unreadable**, **Repo folder not found**, **OK**.
+- Selecting a *Different* row shows a side-by-side, line-highlighted diff (repo on the left, template on the right). Vertical scrollbars stay in sync.
+- **Copy template -> repo** overwrites the repository's file with the template dependency-branch copy (with a confirmation dialog). There is no reverse-direction auto-update — if the library's copy is newer, update the template's dependency branch manually.
+- **Refresh** re-runs the whole check.
 
 While a queue runs, the status bar shows the current job (`Verb n/m: repo`) with a progress bar and a **Cancel** button. Cancel kills the running process immediately, drops the rest of the queue, and marks the current job as canceled.
 

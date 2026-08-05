@@ -32,6 +32,7 @@ namespace CLC {
 			RibbonWidget::InformativeToolButton* openFolders = nullptr;
 			RibbonWidget::InformativeToolButton* updateTemplates = nullptr;
 			RibbonWidget::InformativeToolButton* refreshStatus = nullptr;
+			RibbonWidget::InformativeToolButton* checkDependencyCmakes = nullptr;
 			// group "Git"
 			RibbonWidget::InformativeToolButton* pull = nullptr;
 			RibbonWidget::InformativeToolButton* push = nullptr;

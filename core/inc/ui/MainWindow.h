@@ -21,6 +21,7 @@ class QPushButton;
 
 namespace CLC
 {
+	class DependencyCheckDialog;
 	class MainWindow : public QMainWindow
 	{
 		Q_OBJECT
@@ -82,6 +83,7 @@ namespace CLC
 		void onRepoUnitTestRequested(const QString& path);   // individual card Unittest (off-queue)
 		void runGroupUnitTest();                             // ribbon tab-2 Unittest (off-queue)
 		bool canRunUnitTest(const QString& path, bool warn); // guards via repoCollision(UnitTest)
+		void onCheckDependencyCmakes_clicked();
 		void setupCentralTabs();
 		void setupStatusBar();
 		void setupRepositoryConnections();
@@ -105,6 +107,7 @@ namespace CLC
 		BuildRunner* m_buildRunner = nullptr;
 		QSet<QString> m_queueActiveRepos;   // repo paths with an in-flight queue job
 		TextLogWindow* m_testLogWindow = nullptr;
+		DependencyCheckDialog* m_dependencyCheckDialog = nullptr;
 		JobResultDialog* m_buildResultDialog = nullptr;  // build-run result list popup
 		JobResultDialog* m_testResultDialog = nullptr;   // unittest-run result list popup
 		QLabel* m_statusLabel = nullptr;

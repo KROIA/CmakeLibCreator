@@ -18,6 +18,9 @@
 #include "ProjectExporter.h"
 #include "CmakeLibraryCreator_info.h"
 #include "Logging.h"
+#include "DependencyCmakeChecker.h"
+#include "ui/DependencyCheckDialog.h"
+#include <QApplication>
 
 
 namespace CLC
@@ -690,6 +693,7 @@ namespace CLC
 				Utilities::openFolderInExplorer(p);
 			});
 		connect(rb.updateTemplates, &QPushButton::clicked, this, [this]() { runGroupAction(RepositoryJobQueue::JobType::UpdateTemplate); });
+		connect(rb.checkDependencyCmakes, &QPushButton::clicked, this, &MainWindow::onCheckDependencyCmakes_clicked);
 		connect(rb.pull,     &QPushButton::clicked, this, [this]() { runGroupAction(RepositoryJobQueue::JobType::Pull); });
 		connect(rb.push,     &QPushButton::clicked, this, [this]() { runGroupAction(RepositoryJobQueue::JobType::Push); });
 		connect(rb.commit,   &QPushButton::clicked, this, [this]() { runGroupAction(RepositoryJobQueue::JobType::Commit); });
@@ -1185,5 +1189,26 @@ namespace CLC
 		if (!skipped.isEmpty())
 			Logging::getLogger().logWarning("Skipping unittests (building or already running): "
 				+ skipped.join(", ").toStdString());
+	}
+
+	void MainWindow::onCheckDependencyCmakes_clicked()
+	{
+		if (!m_dependencyCheckDialog)
+		{
+			m_dependencyCheckDialog = new DependencyCheckDialog();
+			connect(m_dependencyCheckDialog, &DependencyCheckDialog::refreshRequested, this, [this]() {
+				QApplication::setOverrideCursor(Qt::WaitCursor);
+				const auto results = DependencyCmakeChecker::runCheck();
+				QApplication::restoreOverrideCursor();
+				m_dependencyCheckDialog->setResults(results);
+				});
+		}
+		QApplication::setOverrideCursor(Qt::WaitCursor);
+		const auto results = DependencyCmakeChecker::runCheck();
+		QApplication::restoreOverrideCursor();
+		m_dependencyCheckDialog->setResults(results);
+		m_dependencyCheckDialog->show();
+		m_dependencyCheckDialog->raise();
+		m_dependencyCheckDialog->activateWindow();
 	}
 }

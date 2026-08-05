@@ -62,6 +62,27 @@ _(empty — hotfixes go here, worked on first, bypass normal prioritization)_
 
 ---
 
+### TASK-010 — Check Dependency Cmake Files (Repositories ribbon)
+- **Linked issue:** _(none — feature request)_
+- **Acceptance criteria:**
+  - New ribbon button "Check dependency cmakes" in Repositories tab → General group, icon `:/icons/compare.png`.
+  - For each entry in `Resources::getLoadSaveProjects().projects`: read `LIBRARY_NAME` from `<repo>/CMakeLists.txt`; compare `<repo>/<LibraryName>.cmake` (repo root) against `<Resources::getDependenciesAbsSourcePath()>/<LibraryName>.cmake`.
+  - Classify results: OK / Different / Missing-in-template-dep-branch / Missing-in-repo / RepoNotOnDisk / LibraryNameUnreadable.
+  - Show a result dialog listing all repos grouped by status. "Different" and missing rows are visually flagged.
+  - Clicking a "Different" row opens a side-by-side diff view (two synced-scroll `QPlainTextEdit`s with line-level highlight of differing lines — LCS-based line diff, in-process).
+  - "Different" rows have a "Copy template → repo" action that overwrites the library repo's `<LibraryName>.cmake` with the template dep-branch version (with a confirmation prompt). No reverse-direction auto-update; show info note instead.
+  - No changes to the sequential queue / build pool / unittest runner — this is synchronous file I/O in the click handler with busy cursor.
+- **Estimate:** M
+- **Status:** pending
+- **Owner agent:** coding subagent (delegated by PM)
+- **Stage checklist:**
+  - [ ] implemented
+  - [ ] tested        (manual: introduce a diff in one repo, run check, use auto-update, re-run)
+  - [ ] documented    (`changelogs/1.8.0.md` Features; brief note in `Documentation/RepositoriesTab.md` and `AI_Knowledge.md` if applicable)
+  - [x] reviewed      (N/A — manual review gate disabled)
+
+---
+
 _Run the **code-review** agent to seed `ISSUES.md` for further backlog items._
 
 ---

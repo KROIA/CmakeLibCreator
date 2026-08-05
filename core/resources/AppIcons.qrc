@@ -17,5 +17,6 @@
         <file>icons/highlighter.png</file>
         <file>icons/terminate.png</file>
         <file>icons/update.png</file>
+        <file>icons/compare.png</file>
     </qresource>
 </RCC>
