@@ -3,6 +3,12 @@
 ## Overview
 This editor is designed to create and maintain libraries created using the [template library](https://github.com/KROIA/QT_cmake_library_template).
 
+<a href="https://github.com/KROIA/CmakeLibManager"><img src="Documentation/CmakeLibManager_banner.svg" alt="CmakeLibManager: Visual Studio extension for template projects"></a>
+
+For the work between creating and upgrading a library, use [CmakeLibManager](https://github.com/KROIA/CmakeLibManager), the Visual Studio extension for template projects:
+it updates single dependencies without "Delete Cache and Reconfigure", changes project and dependency settings, publishes releases
+and runs the unit tests. It also gives Claude Code the same tools.
+
 ## Table of content
 -   [Description](#description)
 -   [Installation](#installation)

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="150" viewBox="0 0 900 150" role="img" aria-label="CmakeLibManager: Visual Studio extension, Claude Code tools and CLI for template projects">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3B1C6E"/>
+      <stop offset="0.55" stop-color="#68217A"/>
+      <stop offset="1" stop-color="#0E639C"/>
+    </linearGradient>
+    <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="150" rx="16" fill="url(#bg)"/>
+  <rect width="900" height="75" rx="16" fill="url(#shine)"/>
+  <!-- background rings -->
+  <circle cx="820" cy="10" r="90" fill="none" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="18"/>
+  <circle cx="610" cy="160" r="60" fill="none" stroke="#FFFFFF" stroke-opacity="0.05" stroke-width="12"/>
+
+  <!-- icon: a project and its dependencies -->
+  <rect x="32" y="31" width="88" height="88" rx="20" fill="#FFFFFF" fill-opacity="0.14"/>
+  <g stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-opacity="0.85">
+    <line x1="76" y1="56" x2="54" y2="92"/>
+    <line x1="76" y1="56" x2="98" y2="92"/>
+    <line x1="54" y1="92" x2="98" y2="92" stroke-dasharray="2 7"/>
+  </g>
+  <circle cx="76" cy="54" r="12" fill="#FFFFFF"/>
+  <circle cx="54" cy="94" r="9" fill="#FFFFFF" fill-opacity="0.9"/>
+  <circle cx="98" cy="94" r="9" fill="#FFFFFF" fill-opacity="0.9"/>
+  <path d="M70 54 l4.5 4.5 l8 -9" fill="none" stroke="#68217A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" fill="#FFFFFF">
+    <text x="146" y="66" font-size="34" font-weight="700">CmakeLibManager</text>
+    <text x="147" y="95" font-size="16" fill-opacity="0.92">Dependencies, settings, releases and unit tests of template projects</text>
+    <text x="147" y="121" font-size="13.5" fill-opacity="0.72" letter-spacing="0.3">Visual Studio extension  ·  Claude Code tools (MCP)  ·  clm command line</text>
+  </g>
+
+  <!-- button -->
+  <rect x="726" y="55" width="146" height="40" rx="20" fill="#FFFFFF"/>
+  <text x="788" y="80.5" text-anchor="middle" font-family="'Segoe UI', -apple-system, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#5C2D91">Get it</text>
+  <path d="M818 75 h22 m-7 -7 l7 7 l-7 7" fill="none" stroke="#5C2D91" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
